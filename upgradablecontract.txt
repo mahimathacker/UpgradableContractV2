@@ -1,0 +1,43 @@
+- Issues happen in Centralised Contracts like Upgradable Contracts
+
+Trade offs of upgradable smart Contracts are: 
+ - It affects decentralisation
+ -
+three different patterns to use 
+1) Not really upgrading
+
+2) Social migration
+
+3) Proxy (with subcategories like metamorphic contracts, transparent upgradable proxies, and universal upgradable proxies)
+
+Issues with proxies: 
+
+1) Storage Clashes: makes changes to wrong storage location 
+2) Function Selector Clashes: 
+
+Transparent proxies : Users can call only implementation contract and Admin can call Admin Contracts only 
+Universal Upgradable proxies: Add logic in implementation without the need for checking Admins which will throw errors such as for functional Selectors etc
+- Upgrade is handle by the implementation and can be eventually removed so code can be immutable without being Centralised, also cheaper to implement
+
+Diamond Proxy: Multiple implementation
+
+EIP 1967: Standard Proxy Storage Slots 
+
+Delegate Call: Borrowing a function from Contract B to Contract A(A is calling DelegateCall to call SetValue function from Contract B to its own contract. 
+Unlike call: Means calling function of another contract in that contract's storage not in its own
+
+https://solidity-by-example.org/delegatecall/ 
+
+So here it does not look at the Name of the variables, it look at the Storage Slots 
+
+stotageSlot[0] = num; 
+So here num = _num
+
+In fact, if Contract A didn't have any of it's own declared variables at all, the appropriate storage slots would still be updated!
+
+Now, this is where things get really interesting. What if we changed the variable type of number in Contract A to a bool? If we then call delegateCall on Contract B, we'll see it's set our storage slot to true. The bool type detects our input as true, with 0 being the only acceptable input for false.
+
+
+
+
+)
