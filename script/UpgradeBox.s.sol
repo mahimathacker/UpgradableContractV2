@@ -19,7 +19,7 @@ contract UpgradeBox is Script {
     function upgradeBox(address proxyAddress, address newBox) public returns(address) {
         vm.startBroadcast();
         BoxV1 proxy = BoxV1(proxyAddress);
-        proxy.upgradeTo(address(newBox)); // it is pointing to the new implementation contract
+        proxy.upgradeToAndCall(address(newBox), ""); // it is pointing to the new implementation contract
         vm.stopBroadcast();
         return address(proxy);
     }
